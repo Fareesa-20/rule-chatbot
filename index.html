@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CodSoft AI Chatbot</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #fdf8f2 0%, #f4ebe1 50%, #ede4f5 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: #3d3447;
+    }
+
+    .chat-card {
+      width: 100%;
+      max-width: 480px;
+      height: 86vh;
+      max-height: 720px;
+      background: #fffdf9;
+      border: 1px solid #eadfd3;
+      border-radius: 24px;
+      box-shadow: 0 20px 45px rgba(92, 75, 110, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #b8a4f8, #9d84ec);
+      color: #ffffff;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .header-info h2 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .status {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #86efac;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    #chat {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      background: #fcf9f4;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #dfd3c5 transparent;
+    }
+
+    #chat::-webkit-scrollbar { width: 5px; }
+    #chat::-webkit-scrollbar-thumb {
+      background: #dfd3c5;
+      border-radius: 10px;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg {
+      padding: 12px 15px;
+      border-radius: 18px;
+      max-width: 82%;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-line;
+      word-wrap: break-word;
+      animation: popIn 0.2s ease-out;
+    }
+
+    .user {
+      background: linear-gradient(135deg, #a78bfa, #8b6fe8);
+      color: #ffffff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(139, 111, 232, 0.22);
+    }
+
+    .bot {
+      background: #f5efe6;
+      border: 1px solid #eadfd3;
+      color: #3d3447;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .meta {
+      font-size: 10px;
+      color: #8c7f99;
+      margin-top: 6px;
+    }
+
+    .suggestions {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #f9f4ec;
+      border-top: 1px solid #eadfd3;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .suggestions::-webkit-scrollbar { display: none; }
+
+    .chip {
+      background: #fffdf9;
+      border: 1px solid #e2d5c6;
+      color: #5b4d70;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      background: #a78bfa;
+      border-color: #a78bfa;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #fffdf9;
+      border-top: 1px solid #eadfd3;
+    }
+
+    input {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid #e2d5c6;
+      background: #fcf9f4;
+      color: #3d3447;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input::placeholder { color: #9c8fa8; }
+
+    input:focus {
+      border-color: #a78bfa;
+      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+    }
+
+    button[type="submit"] {
+      padding: 11px 20px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #a78bfa, #8b6fe8);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(139, 111, 232, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-card">
+    <div class="header">
+      <div class="avatar">AI</div>
+      <div class="header-info">
+        <h2>Rule-Based Chatbot</h2>
+        <div class="status"><span class="dot"></span> Online • CodSoft Task 1</div>
+      </div>
+    </div>
+
+    <div id="chat"></div>
+
+    <div class="suggestions">
+      <button class="chip" onclick="sendQuick('What is CodSoft?')">What is CodSoft?</button>
+      <button class="chip" onclick="sendQuick('What is Task 1?')">What is Task 1?</button>
+      <button class="chip" onclick="sendQuick('Tell me a joke')">Tell me a joke</button>
+      <button class="chip" onclick="sendQuick('What time is it?')">What time is it?</button>
+      <button class="chip" onclick="sendQuick('Help')">Help</button>
+    </div>
+
+    <form id="form">
+      <input id="input" placeholder="Type a message..." autocomplete="off" required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+
+    function addBubble(text, cls, meta = "") {
+      const div = document.createElement("div");
+      div.className = `msg ${cls}`;
+      div.textContent = text;
+      if (meta) {
+        const m = document.createElement("div");
+        m.className = "meta";
+        m.textContent = meta;
+        div.appendChild(m);
+      }
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    async function sendMessage(text) {
+      if (!text.trim()) return;
+      addBubble(text, "user");
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+      addBubble(data.reply, "bot", `intent: ${data.intent} (${data.confidence})`);
+    }
+
+    function sendQuick(text) {
+      sendMessage(text);
+    }
+
+    addBubble("Hey! I'm your rule-based assistant. Tap a suggestion below or ask me anything!", "bot");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = input.value;
+      input.value = "";
+      await sendMessage(text);
+    });
+  </script>
+</body>
+</html>

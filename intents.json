@@ -1,0 +1,157 @@
+{
+  "greeting": {
+    "patterns": [
+      "hi", "hello", "hey", "sup", "yo", "good morning", "good afternoon",
+      "good evening", "are you there", "morning", "evening", "hiya", "hola", "namaste"
+    ],
+    "responses": [
+      "Hey there! What can I help you with today?",
+      "Hello! Ask me 'what questions can i ask' or type 'help' to see what I understand.",
+      "Hi! How can I help you out?"
+    ]
+  },
+  "help": {
+    "patterns": [
+      "help", "can you help", "what can you do", "what are the questions i can ask",
+      "what questions can i ask", "how to use", "commands", "features", "support",
+      "examples", "what do you know", "guide", "menu", "options"
+    ],
+    "responses": [
+      "You can ask me:\n• 'What time is it?' or 'What is the date?'\n• 'Who are you?' or 'How are you?'\n• 'Tell me a joke' or 'Give me a fun fact'\n• 'Motivate me' or 'Study tips'\n• Say 'hi', 'nice', 'thanks', or 'bye'!"
+    ]
+  },
+  "how_are_you": {
+    "patterns": [
+      "how are you", "how are you doing", "how is it going", "how have you been",
+      "you good", "are you okay", "what is up", "how r u", "hows it going"
+    ],
+    "responses": [
+      "I'm doing great, thanks for asking! How are you doing?",
+      "Running smoothly and ready to chat! How's your day going?"
+    ]
+  },
+  "time": {
+    "patterns": [
+      "what time is it", "current time", "tell me the time", "time now",
+      "what is the time", "clock", "time please"
+    ],
+    "dynamic": "time"
+  },
+  "date": {
+    "patterns": [
+      "what is the date", "what date is today", "today date", "current date",
+      "what day is today", "day today"
+    ],
+    "dynamic": "date"
+  },
+  "about": {
+    "patterns": [
+      "who are you", "what is your name", "are you a bot", "tell me about yourself",
+      "who made you", "what are you", "your name"
+    ],
+    "responses": [
+      "I'm an intent-based rule chatbot built with Python. I match what you ask against patterns, slang, and intents.",
+      "I'm a rule-based chatbot created to understand different ways people phrase questions."
+    ]
+  },
+  "joke": {
+    "patterns": [
+      "tell me a joke", "joke", "make me laugh", "say something funny", "tell a joke",
+      "another joke", "funny"
+    ],
+    "responses": [
+      "Why did the programmer quit his job? Because he didn't get arrays!",
+      "Why do Python developers wear glasses? Because they can't C!",
+      "Why do Java developers wear glasses? Because they don't C#!"
+    ]
+  },
+  "fun_fact": {
+    "patterns": [
+      "fun fact", "tell me a fact", "random fact", "did you know", "interesting fact"
+    ],
+    "responses": [
+      "Fun fact: Python was named after 'Monty Python's Flying Circus', not the snake!",
+      "Fun fact: The first computer 'bug' was an actual moth found in a relay in 1947."
+    ]
+  },
+  "motivation": {
+    "patterns": [
+      "motivate me", "give me motivation", "quote", "inspire me", "encouragement",
+      "i feel stuck", "feeling demotivated", "cheer me up"
+    ],
+    "responses": [
+      "Small steps every day beat waiting for the perfect moment. Keep building!",
+      "Every bug you fix teaches you how the code actually works—you're making real progress.",
+      "You don't have to know everything at once; just solve the next small step in front of you."
+    ]
+  },
+  "study_tips": {
+    "patterns": [
+      "study tips", "how to study", "how to learn coding", "learning tips", "focus tips",
+      "how to practice"
+    ],
+    "responses": [
+      "Try building small projects, breaking problems into tiny steps, and testing often instead of just reading.",
+      "Study in 25–30 minute focused blocks with short breaks, and write code by hand or from scratch to test what you remember."
+    ]
+  },
+  "praise_reaction": {
+    "patterns": [
+      "nice", "oh nice", "cool", "awesome", "great", "good job", "well done",
+      "love that", "haha", "lol", "lmao", "funny"
+    ],
+    "responses": [
+      "Glad you liked it! Want to try another question?",
+      "Haha, happy to entertain! What else should we test?",
+      "Nice! Ask me anything else or type 'help' for ideas."
+    ]
+  },
+  "thanks": {
+    "patterns": [
+      "thanks", "thank you", "appreciate it", "that helps", "thank u", "thx", "ty"
+    ],
+    "responses": [
+      "You're very welcome! Let me know if you want to ask anything else.",
+      "Happy to help!"
+    ]
+  },
+  "goodbye": {
+    "patterns": [
+      "bye", "goodbye", "see you", "exit", "quit", "later", "good night",
+      "talk to you later", "cya"
+    ],
+    "responses": [
+      "Goodbye! Have a great rest of your day.",
+      "See you later! Feel free to come back anytime."
+    ]
+  },
+  "codsoft_about": {
+    "patterns": [
+      "what is codsoft", "tell me about codsoft", "codsoft", "who is codsoft",
+      "about codsoft"
+    ],
+    "responses": [
+      "CodSoft is an IT services and consultancy company that also offers project-based virtual internships for students to build practical skills in AI, Web Development, Python, and more."
+    ]
+  },
+  "codsoft_internship": {
+    "patterns": [
+      "codsoft internship", "how does codsoft internship work", "internship details",
+      "codsoft certificate", "how to get certificate", "codsoft duration"
+    ],
+    "responses": [
+      "The CodSoft virtual internship is typically a 4-week, self-paced program where you complete assigned tasks in your chosen domain, push your code to GitHub, and submit your work to earn a completion certificate."
+    ]
+  },
+  "codsoft_tasks": {
+    "patterns": [
+      "what is task 1", "codsoft tasks", "ai internship tasks", "chatbot task",
+      "codsoft ai"
+    ],
+    "responses": [
+      "In the CodSoft AI internship, Task 1 is building a rule-based chatbot using if-else statements or pattern matching to understand user queries—which is literally how I was built!"
+    ]
+  }
+
+
+}
